@@ -15,11 +15,7 @@
 
 /**
  * The ville Clean font theme.
- *
- * @usefont(LatoWeb)
- * @usefont(LatoWebBold)
- * @usefont(LatoWebBlack)
- * @usefont(LatoWebSemibold)
+ *  
  */
 qx.Theme.define("ville.theme.clean.Font",
 {
@@ -27,20 +23,24 @@ qx.Theme.define("ville.theme.clean.Font",
   {
     default :
     {
-      family : ["sans-serif"],
+      family : ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji"],
       color : "text",
       size : 14,
-      weight : "400",
-      fontName : "LatoWeb"
+      weight : "400"
     },
 
     bold :
     {
-      family : ["sans-serif"],
+      include : "default",
+      weight : "700"
+    },
+
+    monospace :
+    {
+      family : ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
       color : "text",
       size : 14,
-      weight : "700",
-      fontName : "LatoWebBold"
+      weight : "400"
     },
 
     button : 

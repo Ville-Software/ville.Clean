@@ -13,13 +13,9 @@
 
 ************************************************************************ */
 
-/* ************************************************************************
-
-
-************************************************************************* */
-
 /**
  * The Clean appearance theme.
+ * @external(ville/theme/clean/css/mantine-widgets-mini.css)
  * @asset(qx/icon/${qx.icontheme}/22/apps/office-calendar.png)
  * @asset(decoration/table/boolean-true.png)
  * @asset(decoration/table/boolean-false.png)
@@ -35,7 +31,8 @@
  */
 qx.Theme.define("ville.theme.clean.Appearance",
 {    
-  boot : function() {
+  boot() 
+  {
     qx.Class.include(qx.ui.basic.Image, ville.theme.clean.MImage);
     qx.Class.include(qx.ui.form.Button, ville.theme.clean.MButton);
     qx.Class.include(qx.ui.table.headerrenderer.HeaderCell, ville.theme.clean.MHeaderCell);
@@ -61,6 +58,7 @@ qx.Theme.define("ville.theme.clean.Appearance",
         };
       }
     },
+    //label: {},
 
     "image" :
     {
@@ -87,6 +85,7 @@ qx.Theme.define("ville.theme.clean.Appearance",
         };
       }
     },
+    //root : {},
 
     "popup" :
     {
@@ -1956,7 +1955,10 @@ qx.Theme.define("ville.theme.clean.Appearance",
 
       style : function(states)
       {
-        var decorator = "button-box";
+        //qx.bom.Stylesheet.includeFile(qx.util.ResourceManager.getInstance().toUri("mantine/core/styles/UnstyledButton.css"));
+        //qx.bom.Stylesheet.includeFile(qx.util.ResourceManager.getInstance().toUri("mantine/core/styles/Button.css"));
+
+        /*var decorator = "button-box";
         var textcolor = "button-text";
         var bgcolor = "button-box-bright";
 
@@ -1978,7 +1980,7 @@ qx.Theme.define("ville.theme.clean.Appearance",
             textcolor = "button-text-pressed";
             bgcolor = "button-box-bright-checked";
           }
-        }
+        }*/
 
         /*if (states.invalid && !states.disabled) {
           decorator += "-invalid";
@@ -1987,29 +1989,30 @@ qx.Theme.define("ville.theme.clean.Appearance",
         }*/
 
         return {
-          decorator : decorator,
+          //decorator : decorator,
+          cssUtilityClass: "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root",
           padding : [1, 8],
           cursor: states.disabled ? undefined : "pointer",
           minWidth: 5,
-          minHeight: 5,
-          textColor : textcolor,
-          backgroundColor : bgcolor,
-          font : "button"
+          minHeight: 5
+          //textColor : textcolor,
+          //backgroundColor : bgcolor,
+          //font : "button"
         };
       }
     },
     
     
-    /*"button-frame/label" : {
+    "button-frame/label" : {
       alias : "atom/label",
 
-      style : function(states)
+      style()
       {
         return {
-          textColor : states.disabled ? "text-disabled" :  "button-text"
+          cssUtilityClass: "m_811560b9 mantine-Button-label"
         };
       }
-    },*/
+    },
 
     "button" :
     {
@@ -2020,7 +2023,7 @@ qx.Theme.define("ville.theme.clean.Appearance",
       {
         return {
           center : true,
-          padding : [10, 18],
+          padding : [6, 18, 6, 18],
           gap : 8
         };
       }

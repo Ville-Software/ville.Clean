@@ -18,16 +18,23 @@
 
 /*
  * Main Application.
+ * @external(mantine/core/styles/baseline.css)
+ * @external(mantine/core/styles/default-css-variables.css)
+ * @external(mantine/core/styles/global.css)
+ * @require(ville.cssuc.MControl)
+ * @require(ville.cssuc.MCssUtilityClass)
+ * @require(ville.cssuc.patch.MLabel)
  */
 qx.Class.define("widgetbrowser.Application",
 {
   extend : qx.application.Standalone,
 
 
-  construct: function()
+  construct()
   {
-    this.base(arguments);
-
+    qx.Class.include(qx.ui.core.LayoutItem, ville.cssuc.MControl);
+    qx.Class.include(qx.ui.core.Widget, ville.cssuc.MCssUtilityClass);
+    //qx.Class.patch(qx.html.Label, ville.cssuc.patch.MLabel);
   },
 
   members:
@@ -38,9 +45,11 @@ qx.Class.define("widgetbrowser.Application",
 
     __scroll: null,
 
-    main: function()
+    main()
     {
-      this.base(arguments);
+      document.documentElement.setAttribute("data-mantine-color-scheme", "light");
+
+      super.main(arguments);
 
       // Enable logging in debug variant. editing to see a change
       if (qx.core.Environment.get("qx.debug")) {

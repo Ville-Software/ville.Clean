@@ -4,7 +4,9 @@
       "qx.icontheme": [
          "Tango",
          "Oxygen"
-      ]
+      ],
+      "qx.nativeScrollBars": true,
+      "ville.cssuc": true
    },
    "applications": [
       {
