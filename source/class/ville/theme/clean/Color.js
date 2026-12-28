@@ -66,6 +66,7 @@ qx.Theme.define("ville.theme.clean.Color",
     "button-border" : "#BBB",
     "button-border-hovered" : "#939393",
     "invalid" : "#FF0000",
+    "border-invalid" : "#dbb1b1",
 
     "button-box-bright" : "#e0e1e2",
     "button-box-bright-hovered" : "#cacbcd",

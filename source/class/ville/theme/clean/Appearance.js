@@ -15,7 +15,6 @@
 
 /**
  * The Clean appearance theme.
- * @external(ville/theme/clean/css/mantine-widgets-mini.css)
  * @asset(qx/icon/${qx.icontheme}/22/apps/office-calendar.png)
  * @asset(decoration/table/boolean-true.png)
  * @asset(decoration/table/boolean-false.png)
@@ -1074,24 +1073,31 @@ qx.Theme.define("ville.theme.clean.Appearance",
 
     "menubar-button" :
     {
-      include : "menubutton",
+      include : "button",
+      alias : "button",
 
-      style : function(states, styles)
+      style : function(states)
       {
         var decorator = "button-box-blank";
-        var bgcolor = "transparent"; 
+        var bgcolor = "transparent";
+        var textcolor = "button-text";
 
         if (!states.disabled) {
           if (states.hovered && !states.pressed && !states.checked) {
             decorator = "button-box-hovered";
-            bgcolor = styles.backgroundColor;
+            bgcolor = "button-box-bright-hovered";
+            textcolor = "button-text-hovered";
           } else if (states.hovered && (states.pressed || states.checked)) {
             decorator = "button-box-pressed-hovered";
-            bgcolor = styles.backgroundColor;
+            bgcolor = "button-box-bright-pressed";
+            textcolor = "button-text-pressed";
           } else if (states.pressed || states.checked) {
             decorator = "button-box-pressed";
-            bgcolor = styles.backgroundColor;
+            bgcolor = "button-box-bright-pressed";
+            textcolor = "button-text-pressed";
           }
+        } else {
+          textcolor = "text-disabled";
         }
 
         if (states.invalid && !states.disabled)
@@ -1100,7 +1106,10 @@ qx.Theme.define("ville.theme.clean.Appearance",
         return {
           decorator : decorator,
           font : "button",
-          backgroundColor: bgcolor
+          textColor : textcolor,
+          backgroundColor : bgcolor,
+          padding : [8, 14],
+          gap : 6
         };
       }
     },
@@ -1642,21 +1651,29 @@ qx.Theme.define("ville.theme.clean.Appearance",
       style : function(states)
       {
         var decorator = "button-box-right-borderless";
+        var bgcolor = "background";
 
-        if (states.hovered && !states.pressed && !states.checked) {
+        if (states.disabled) {
+          bgcolor = "background-disabled";
+        } else if (states.invalid) {
+          bgcolor = "background-invalid";
+        } else if (states.hovered && !states.pressed && !states.checked) {
           decorator = "button-box-hovered-right-borderless";
+          bgcolor = "button-box-bright-hovered";
         } else if (states.hovered && (states.pressed || states.checked)) {
-          decorator = "button-box-pressed-right-borderless";
+          decorator = "button-box-pressed-hovered-right-borderless";
+          bgcolor = "button-box-bright-pressed";
         } else if (states.pressed || states.checked) {
           decorator = "button-box-pressed-right-borderless";
+          bgcolor = "button-box-bright-pressed";
         }
 
         return {
           icon : "",
-          backgroundColor : "background",
+          backgroundColor : bgcolor,
           decorator : decorator,
-          padding : [0,5,0,6],
-          width: 24
+          padding : [0, 8, 0, 8],
+          width : 28
         };
       }
     },
@@ -1955,61 +1972,51 @@ qx.Theme.define("ville.theme.clean.Appearance",
 
       style : function(states)
       {
-        //qx.bom.Stylesheet.includeFile(qx.util.ResourceManager.getInstance().toUri("mantine/core/styles/UnstyledButton.css"));
-        //qx.bom.Stylesheet.includeFile(qx.util.ResourceManager.getInstance().toUri("mantine/core/styles/Button.css"));
-
-        /*var decorator = "button-box";
+        var decorator = "button-box";
         var textcolor = "button-text";
         var bgcolor = "button-box-bright";
 
         if (!states.disabled) {
           if (states.hovered && !states.pressed && !states.checked) {
-            //decorator = "button-box-hovered";
             textcolor = "button-text-hovered";
             bgcolor = "button-box-bright-hovered";
-          } else if (states.hovered && (states.pressed)) {
-            //decorator = "button-box-pressed-hovered";
+          } else if (states.hovered && states.pressed) {
             textcolor = "button-text-pressed";
             bgcolor = "button-box-bright-pressed";
-          } else if (states.hovered && (states.checked)) {
-            //decorator = "button-box-pressed-hovered";
-            textcolor = "button-text-hovered";
-            bgcolor = "button-box-bright-hovered";
+          } else if (states.hovered && states.checked) {
+            textcolor = "button-text-pressed";
+            bgcolor = "button-box-bright-checked";
+          } else if (states.pressed) {
+            textcolor = "button-text-pressed";
+            bgcolor = "button-box-bright-pressed";
           } else if (states.checked) {
-            //decorator = "button-box-pressed";
             textcolor = "button-text-pressed";
             bgcolor = "button-box-bright-checked";
           }
-        }*/
-
-        /*if (states.invalid && !states.disabled) {
-          decorator += "-invalid";
-        } else if (states.focused) {
-          decorator += "-focused";
-        }*/
+        } else {
+          textcolor = "text-disabled";
+        }
 
         return {
-          //decorator : decorator,
-          cssUtilityClass: "mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root",
+          decorator : decorator,
           padding : [1, 8],
           cursor: states.disabled ? undefined : "pointer",
           minWidth: 5,
-          minHeight: 5
-          //textColor : textcolor,
-          //backgroundColor : bgcolor,
-          //font : "button"
+          minHeight: 5,
+          textColor : textcolor,
+          backgroundColor : bgcolor,
+          font : "button"
         };
       }
     },
-    
-    
+
     "button-frame/label" : {
       alias : "atom/label",
 
-      style()
+      style : function(states)
       {
         return {
-          cssUtilityClass: "m_811560b9 mantine-Button-label"
+          textColor : states.disabled ? "text-disabled" : "button-text"
         };
       }
     },
@@ -2023,7 +2030,7 @@ qx.Theme.define("ville.theme.clean.Appearance",
       {
         return {
           center : true,
-          padding : [6, 18, 6, 18],
+          padding : [10, 18],
           gap : 8
         };
       }
@@ -2918,6 +2925,7 @@ qx.Theme.define("ville.theme.clean.Appearance",
         return {
           cursor  : states.disabled ? undefined : "pointer",
           decorator : decorator,
+          backgroundColor : states.checked && !states.disabled ? "button-box-bright-checked" : undefined,
           textColor : textcolor,
           font : "button",
           margin : margin,

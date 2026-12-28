@@ -255,7 +255,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
         radius : 10,
         width : 1,
         color : "ville-icon-base",
-        innerColor: "white",
+        innerColor: "background",
         innerWidth: 3
       }
     },
@@ -336,7 +336,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
 
       style :
       {
-        backgroundColor : "white"
+        backgroundColor : "background"
       }
     },
 
@@ -525,8 +525,8 @@ qx.Theme.define("ville.theme.clean.Decoration",
       style :
       {
         radius : [0, 3, 3, 0],
-        width: 1,
-        color : [ "border-light-shadow", "border-light", "border-light", "border-light" ]
+        width : [1, 1, 1, 0],
+        color : "border-light"
       }
     },
 
@@ -537,7 +537,8 @@ qx.Theme.define("ville.theme.clean.Decoration",
       style :
       {
         radius : [0, 3, 3, 0],
-        width: 1
+        width : [1, 1, 1, 0],
+        color : "border-light"
       }
     },
 
@@ -548,7 +549,8 @@ qx.Theme.define("ville.theme.clean.Decoration",
       style :
       {
         radius : [0, 3, 3, 0],
-        width: 1
+        width : [1, 1, 1, 0],
+        color : "textfield-selected"
       }
     },
 
@@ -559,8 +561,8 @@ qx.Theme.define("ville.theme.clean.Decoration",
       style :
       {
         radius : [0, 3, 3, 0],
-        width: 1,
-        color: "textfield-selected"
+        width : [1, 1, 1, 0],
+        color : "textfield-selected"
       }
     },
 
@@ -1149,7 +1151,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
       
       style :
       {
-        color : "black"
+        color : "window-minimize-button-hovered"
       }
     },
     
@@ -1184,7 +1186,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
     {     
       style :
       {
-        color : "black"
+        color : "window-minimize-button-hovered"
       }
     },
    
@@ -1226,10 +1228,10 @@ qx.Theme.define("ville.theme.clean.Decoration",
         width: 1,
         color: "white-box-border",
         radius: 3,
-        backgroundColor : "white",
+        backgroundColor : "background-pane",
         shadowLength: 0,
         shadowBlurRadius : 0,
-        shadowColor : "#999999"
+        shadowColor : "shadow"
       }
     },
     
@@ -1315,7 +1317,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
       include : "inset",
       style :
       {
-        color : "#dbb1b1"
+        color : "border-invalid"
       }
     },
 
@@ -1356,7 +1358,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
       
       style :
       {
-        color : "#dbb1b1"
+        color : "border-invalid"
       }
     },
     
@@ -1497,7 +1499,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
         width : 1,
         color : "border-main",
         radius : 3,
-        backgroundColor : "white"
+        backgroundColor : "background-pane"
       }
     },
 
@@ -1838,8 +1840,8 @@ qx.Theme.define("ville.theme.clean.Decoration",
     {
     	include: "select-column-order",
     	style : {
-	        color : "black",
-	        innerColor: "black"
+	        color : "text",
+	        innerColor: "text"
     	}
     },
 
@@ -1892,7 +1894,7 @@ qx.Theme.define("ville.theme.clean.Decoration",
     {
       style:
       {
-        backgroundColor: "#FFF",
+        backgroundColor: "background",
         radius : 0,
         width: 0,
         color: "border-separator"

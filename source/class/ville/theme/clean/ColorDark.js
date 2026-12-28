@@ -1,6 +1,6 @@
 /* ************************************************************************
 
-    SQville
+    SQville / Ville Software
 
    Copyright:
      None
@@ -14,145 +14,152 @@
 ************************************************************************ */
 
 /**
- * Clean color theme, based off of Simple color theme (qooxdoo) and Semantic default
+ * Clean Dark color theme (`ville.theme.CleanDark`) — Semantic UI-inspired dark charcoal palette
+ * with full key parity against `ville.theme.clean.Color` for Qooxdoo v7.9 & v8.
  */
 qx.Theme.define("ville.theme.clean.ColorDark",
-{  
+{
   colors :
-  {    
+  {
     // main
-    "background" : [27, 27, 27],//"#000000",//"#ffffff"
-    "light-background" : "#E0ECFF",
+    "background" : "#161718",
+    "light-background" : "#1f2a38",
 
     // backgrounds
-    "background-selected" : "#6694E3",
-    "background-selected-disabled" : "#3d3d3d",//"#CDCDCD",
-    "background-selected-dark" : "#5685D6",
-    "background-disabled" : [27, 27, 27],//"#F7F7F7",
-    "background-disabled-checked" : "#BBBBBB",
-    "background-pane" : [27, 27, 27],
-    "background-invalid" : [27, 27, 27],//"#fff0f0",
-    "background-group-item" : "#BABABA",
+    "background-selected" : "#2b6cb0",
+    "background-selected-disabled" : "#34373b",
+    "background-selected-dark" : "#22558c",
+    "background-disabled" : "#1b1c1d",
+    "background-disabled-checked" : "#3a3d42",
+    "background-pane" : "#222426",
+    "background-invalid" : "#2d1a1b",
+    "background-group-item" : "#2b2e31",
+
+    // checkbox
+    "checkbox-selected" : "#6694E3",
 
     // tabview
-    "tabview-unselected" : "#1866B5",
-    "tabview-button-border" : "rgb(102, 102, 102)",//"#134983",
-    "tabview-label-active-disabled" : "#D9D9D9",
-    "tabviewspacebar-bar-selected" : "#888888",
-    "tabview-text-normal" : "#444444",
-    "tabviewspot-button-checked" : "#F2F2F2",
-    "tabviewspot-button-hovered" : "#F7F7F7",
-    
+    "tabview-unselected" : "#5ca4e6",
+    "tabview-button-border" : "rgba(255, 255, 255, 0.16)",
+    "tabview-label-active-disabled" : "rgba(255, 255, 255, 0.36)",
+    "tabviewspacebar-bar-selected" : "#6694E3",
+    "tabview-text-normal" : "rgba(255, 255, 255, 0.72)",
+    "tabviewspot-button-checked" : "#2e3134",
+    "tabviewspot-button-hovered" : "#26292c",
+
     // combobox
-    "combobox-hovered" : "#F2F2F2",
-    "combobox-item-selected" : "#3d3d3d",//"#F7F7F7",
+    "combobox-hovered" : "#2b2e31",
+    "combobox-item-selected" : "#32363a",
 
     // list
-    "group-item-" : "#ffffff",
+    "group-item-" : "#222426",
 
     // text colors
-    "link" : "#24B",
+    "link" : "#6ba8ff",
     "group-item" : "#ffffff",
 
     // scrollbar
-    "scrollbar-bright" : "#292929",//"#F1F1F1",
-    "scrollbar-dark" : "#1f1f1f",//"#EBEBEB",
+    "scrollbar-bright" : "#2b2e31",
+    "scrollbar-dark" : "#1d1f21",
 
     // form
-    "button" : "#292929",
-    "button-border" : "#BBB",
-    "button-border-hovered" : "#939393",  
-    "invalid" : "#FF0000", //red
+    "button" : "rgba(255, 255, 255, 0.85)",
+    "button-border" : "rgba(255, 255, 255, 0.16)",
+    "button-border-hovered" : "rgba(255, 255, 255, 0.28)",
+    "invalid" : "#f25555",
+    "border-invalid" : "rgba(242, 85, 85, 0.55)",
 
-    "button-box-bright" : "#292929",//"#e0e1e2",
-    "button-box-bright-hovered" : "#3d3d3d",//"#cacbcd",
-    "button-box-dark" : "#E3E3E3",
-    "button-box-bright-pressed" : "#1f1f1f",//"#babbbc",
-    "button-box-bright-checked" : "#383838",
-    "button-box-dark-pressed" : "#F5F5F5",
-    "border-lead" : "rgb(102, 102, 102)",//"#888888",
-    "button-text" : "#ffffff",//"rgba(0, 0, 0, 0.6)",
+    "button-box-bright" : "#2e3134",
+    "button-box-bright-hovered" : "#3b3f43",
+    "button-box-dark" : "#24272a",
+    "button-box-bright-pressed" : "#1f2225",
+    "button-box-bright-checked" : "#2b6cb0",
+    "button-box-dark-pressed" : "#1c1e21",
+    "border-lead" : "rgba(255, 255, 255, 0.24)",
+    "button-text" : "rgba(255, 255, 255, 0.9)",
     "button-text-hovered" : "#ffffff",
     "button-text-pressed" : "#ffffff",
-    "button-focus-shadow" : "rgba(81, 167, 232, 0.8)",
-    
-    //SQ New
-    //"textfield-selected" : [133, 183, 217], //#85b7d9
-    "textfield-selected" : "#1E90FF",//"DodgerBlue",//"#77a4c3",
-	  "textfield-selected-darker" : "rgba(0, 0, 0, 0.5)",
-	
-    //SQ New
-    "progressbar-base" : "rgba(229, 229, 229, 1)",
-    "progressbar-gray" : "rgba(136, 136, 136, 1)",
-    "progressbar-complete" : "rgba(33, 186, 69, 1)",
-    "progressbar-warning" : "rgba(242, 192, 55, 1)",
-    "progressbar-error" : "rgba(219, 40, 40, 1)",	
-	    
-    "ville-icon-base" : "#ffffff",
-    "ville-arrow-gray" : "#ffffff",
-    "ville-arrow-med-gray" : "#ffffff",
+    "button-focus-shadow" : "rgba(77, 163, 255, 0.5)",
+
+    // textfield focus
+    "textfield-selected" : "#4da3ff",
+    "textfield-selected-darker" : "rgba(255, 255, 255, 0.35)",
+
+    // progressbar
+    "progressbar-base" : "#2b2e31",
+    "progressbar-gray" : "#70757b",
+    "progressbar-complete" : "#2ecc40",
+    "progressbar-warning" : "#fbbd08",
+    "progressbar-error" : "#f25555",
+
+    // inline vector / CSS icons
+    "ville-icon-base" : "rgba(255, 255, 255, 0.9)",
+    "ville-arrow-gray" : "rgba(255, 255, 255, 0.72)",
+    "ville-arrow-med-gray" : "rgba(255, 255, 255, 0.82)",
 
     // window
-    "window-border" : "rgb(102, 102, 102)",//"#2E3A46",
-    "window-border-inner" : "rgb(102, 102, 102)",//"white",
-    "window-minimize-button" : "gray",
-    "window-minimize-button-hovered" : "white",
+    "window-border" : "rgba(255, 255, 255, 0.2)",
+    "window-border-inner" : "#222426",
+    "window-minimize-button" : "rgba(255, 255, 255, 0.58)",
+    "window-minimize-button-hovered" : "#ffffff",
 
     // group box
-    "white-box-border" : "rgb(102, 102, 102)",//"#D8D8D8",
+    "white-box-border" : "rgba(255, 255, 255, 0.16)",
+    "box-border-blue" : "#4ea1e0",
+    "box-border-orange" : "#e89268",
+    "box-border-green" : "#48cd4a",
 
     // shadows
-    "shadow" : qx.core.Environment.get("css.rgba") ? "rgba(0, 0, 0, 0.4)" : "#999999",
-    "shadow-light" : qx.core.Environment.get("css.rgba") ? "rgba(0, 0, 0, 0.2)" : "#CCCCCC",
+    "shadow" : "rgba(0, 0, 0, 0.55)",
+    "shadow-light" : "rgba(0, 0, 0, 0.36)",
 
     // borders
-    // 'border-main' is an alias of 'background-selected' (compatibility reasons)
-    "border-main" : "rgb(133, 133, 133)",//"#6694E3",
-    "border-light" : "#858585",
-    "border-light-darker" : "rgb(133, 133, 133)",
-    "border-light-shadow" : "#858585",
-    "border-super-light" : qx.core.Environment.get("css.rgba") ? "rgba(0, 0, 0, 0.06)" : "#EEEEEE",
+    "border-main" : "#6694E3",
+    "border-light" : "rgba(255, 255, 255, 0.14)",
+    "border-light-darker" : "rgba(255, 255, 255, 0.24)",
+    "border-light-shadow" : "rgba(0, 0, 0, 0.35)",
+    "border-super-light" : "rgba(255, 255, 255, 0.08)",
 
     // separator
-    "border-separator" : "#858585",
+    "border-separator" : "rgba(255, 255, 255, 0.16)",
 
     // text
-    "text-combobox-listitem" : "rgba(255, 255, 255, 0.6)", //NOT USED
-    "text" : "#ffffff",//"rgba(0, 0, 0, 0.8)",
-    "text-darker" : "rgba(255, 255, 255, 0.8)",
-    "text-disabled" : "rgba(255, 255, 255, 0.4)",
+    "text-combobox-listitem" : "rgba(255, 255, 255, 0.72)",
+    "text" : "rgba(255, 255, 255, 0.9)",
+    "text-darker" : "#ffffff",
+    "text-disabled" : "rgba(255, 255, 255, 0.38)",
     "text-selected" : "#ffffff",
-    "text-placeholder" : "rgba(255, 255, 255, 0.4)",
+    "text-placeholder" : "rgba(255, 255, 255, 0.45)",
 
     // tooltip
-    "tooltip" : "#FFFFE1",
-    "tooltip-text" : "#000000",
+    "tooltip" : "#2b2e31",
+    "tooltip-text" : "rgba(255, 255, 255, 0.92)",
 
     // table
-    "table-border" : "rgb(102, 102, 102)",//"#858585",
-    "table-header" : "rgb(41, 41, 41)",//"#F9FAFB",
-    "table-focus-indicator" : [ 179, 217, 255 ],
+    "table-border" : "rgba(255, 255, 255, 0.14)",
+    "table-header" : "#1d1f21",
+    "table-focus-indicator" : "#6694E3",
 
     // used in table code
-    "table-header-cell" : "rgb(41, 41, 41)",//[ 235, 234, 219 ],
-    "table-row-background-focused-selected" : [ 90, 138, 211 ],
-    "table-row-background-focused" : [ 51, 94, 168 ],
-    "table-row-background-selected" : [ 51, 94, 168 ],
-    "table-row-background-even" : "rgb(41, 41, 41)",//"#ffffff",
-    "table-row-background-odd" : "rgb(41, 41, 41)",//"#ffffff",
-    "table-row-selected" : [ 255, 255, 255 ],
-    "table-row" : "#ffffff",
-    "table-row-line" : "rgb(102, 102, 102)",//"#EEE",
-    "table-column-line" : "rgb(102, 102, 102)",//"#EEE",
+    "table-header-cell" : "#1d1f21",
+    "table-row-background-focused-selected" : "#2b6cb0",
+    "table-row-background-focused" : "#23364a",
+    "table-row-background-selected" : "#22558c",
+    "table-row-background-even" : "#1f2022",
+    "table-row-background-odd" : "#222426",
+    "table-row-selected" : "#ffffff",
+    "table-row" : "rgba(255, 255, 255, 0.9)",
+    "table-row-line" : "rgba(255, 255, 255, 0.08)",
+    "table-column-line" : "rgba(255, 255, 255, 0.08)",
 
     // used in progressive code
-    "progressive-table-header" : "#AAAAAA",
-    "progressive-table-row-background-even" : [ 250, 248, 243 ],
-    "progressive-table-row-background-odd" : [ 255, 255, 255 ],
-    "progressive-progressbar-background" : "gray",
-    "progressive-progressbar-indicator-done" : "#CCCCCC",
-    "progressive-progressbar-indicator-undone" : "#ffffff",
-    "progressive-progressbar-percent-background" : "gray",
+    "progressive-table-header" : "#1d1f21",
+    "progressive-table-row-background-even" : "#1f2022",
+    "progressive-table-row-background-odd" : "#222426",
+    "progressive-progressbar-background" : "#2b2e31",
+    "progressive-progressbar-indicator-done" : "#6694E3",
+    "progressive-progressbar-indicator-undone" : "#161718",
+    "progressive-progressbar-percent-background" : "#2b2e31",
     "progressive-progressbar-percent-text" : "#ffffff"
   }
 });

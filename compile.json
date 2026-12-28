@@ -6,7 +6,7 @@
          "Oxygen"
       ],
       "qx.nativeScrollBars": true,
-      "ville.cssuc": true
+      "qx.data.marshal.Json.breakOnNonPojos": true
    },
    "applications": [
       {
