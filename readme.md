@@ -12,7 +12,7 @@
 <!-- DEMOS -->
 ## Demo
 
-Using Qooxdoos [WidgetBrowser](https://qooxdoo.org/qxl.packagebrowser/#sqville~ville.Clean~Demos~WidgetBrowser)
+Using Qooxdoo's [WidgetBrowser](https://qooxdoo.org/qxl.packagebrowser/#Ville-Software~ville.Clean~Demos~WidgetBrowser)
 
 <!-- GETTING STARTED -->
 ## Using the Theme in your Application
@@ -22,7 +22,7 @@ To use the Theme in your application, go into the application root directory and
 ```sh
 qx package update
 qx package list
-qx package install sqville/ville.Clean
+qx package install Ville-Software/ville.Clean
 ```
 
 now you just have to modify your compile.json to enable the theme:
